@@ -171,7 +171,8 @@ GPU Canvas 합성이 되는 일반 기기(iPhone Safari, Android Chrome)에서�
 
 - `origin`: `https://github.com/HyangDan2/PKPilot0024.git` (`PUBLIC`, 초기 빈 저장소)
 - `main` 브랜치 커밋/푸시 결과는 저장소의 `git log`와 GitHub Actions 실행으로 확인합니다.
-- 커밋 `a79afa7` 이후 `main` 푸시 완료. (워크플로 파일은 토큰 스코프 제한으로 저장소에 포함하지 못했고, `docs/ci/deploy-workflow.yml.txt`로 보관)
+- 최종 커밋 `11c7050` (`HD2 <chunxiang2022@gmail.com>`)을 `main`에 푸시 완료 — 2026-12-05, 50개 파일, 원격 기본 브랜치 `main`.
+- 워크플로 파일은 토큰 스코프 제한으로 저장소에 포함하지 못했고, `docs/ci/deploy-workflow.yml.txt`로 보관했습니다. (Actions 워크플로 수: 0, Pages: 미설정 — 저장소 설정에서 등록 필요)
 - 워크플로는 push 시 `npm ci → npm test → npm run build → Pages 배포`를 수행합니다.
 - 등록 방법: GitHub 웹 UI에서 `.github/workflows/deploy.yml` 생성 후 사본 내용을 붙여넣고, Settings → Pages → **GitHub Actions** 지정.
 
