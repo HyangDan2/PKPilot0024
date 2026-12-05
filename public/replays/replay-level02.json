@@ -1,0 +1,43 @@
+{
+  "levelId": "level02",
+  "stepHz": 240,
+  "bpm": 128,
+  "generatedBy": "scripts/generate-replays.ts (deterministic greedy planner)",
+  "jumps": [
+    724,
+    1120,
+    1568,
+    1992,
+    2604,
+    2920,
+    3368,
+    3744,
+    4292,
+    4720,
+    5112,
+    5480,
+    6092,
+    6464,
+    6840,
+    7420,
+    7892,
+    8204,
+    8656,
+    9020,
+    9576,
+    10004,
+    10400,
+    10776,
+    11376,
+    11748,
+    12144,
+    12536,
+    12932
+  ],
+  "expected": {
+    "clear": true,
+    "steps": 13446,
+    "timeSec": 56.025,
+    "progress": 1
+  }
+}

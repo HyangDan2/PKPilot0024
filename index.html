@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#05060d" />
+    <meta name="color-scheme" content="dark" />
+    <title>RHYTHM DASH — PKPilot0024</title>
+    <meta
+      name="description"
+      content="RHYTHM DASH — 128 BPM 리듬 기반 원버튼 플랫포머 PoC. PKPilot0024."
+    />
+    <meta property="og:title" content="RHYTHM DASH — PKPilot0024" />
+    <meta
+      property="og:description"
+      content="128 BPM 리듬 기반 원버튼 플랫포머 PoC. 박자를 타고 장애물을 넘어 완주하세요."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage" aria-label="RHYTHM DASH 게임 화면"></canvas>
+
+      <div id="ui">
+        <header class="hud" id="hud">
+          <div class="hud-left">
+            <span class="chip" id="hud-stage">STAGE 01</span>
+            <span class="chip diff" id="hud-diff">EASY</span>
+          </div>
+          <div class="progress">
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <span class="progress-label" id="progress-label">0%</span>
+          </div>
+          <div class="hud-right">
+            <span class="best" id="hud-best">BEST 0%</span>
+            <button class="icon-btn" id="btn-mute" type="button" aria-label="소리 켜기/끄기" aria-pressed="false">🔊</button>
+            <button class="icon-btn" id="btn-debug" type="button" aria-label="디버그 오버레이">◈</button>
+            <button class="icon-btn" id="btn-pause" type="button" aria-label="일시정지">❚❚</button>
+          </div>
+        </header>
+
+        <!-- START -->
+        <section class="screen start" id="screen-start">
+          <p class="eyebrow">PKPILOT0024 · RHYTHM PLATFORMER · v0.1.0 PoC</p>
+          <h1>RHYTHM <span>DASH</span></h1>
+          <p class="tagline">128 BPM · 한 번의 점프로 박자를 탑니다</p>
+
+          <div class="stage-list" id="stage-list"></div>
+
+          <button class="cta" id="btn-start" type="button">
+            시작하기 <kbd>SPACE</kbd>
+          </button>
+
+          <p class="hint">
+            PC — Space / 클릭으로 점프 · R 재시작 · ESC 일시정지 · D 디버그<br />
+            모바일 — 화면을 탭하세요 · 일시정지/재시작 버튼 제공
+          </p>
+          <p class="best-line" id="start-best">최고 기록 0%</p>
+          <p class="footnote">자체 합성 음원 · 원본 리듬게임 에셋 미사용 · Zero Backend</p>
+        </section>
+
+        <!-- PAUSE -->
+        <section class="screen panel-screen hidden" id="screen-pause">
+          <div class="panel">
+            <p class="eyebrow">PAUSED</p>
+            <h2>일시정지</h2>
+            <p class="muted">음악과 게임 시간이 함께 멈춰 있습니다.</p>
+            <div class="btn-row">
+              <button class="cta small" id="btn-resume" type="button">계속하기</button>
+              <button class="ghost" id="btn-restart" type="button">재시작</button>
+              <button class="ghost" id="btn-menu" type="button">스테이지 선택</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- DEAD -->
+        <section class="screen panel-screen hidden" id="screen-dead">
+          <div class="panel danger">
+            <p class="eyebrow">CRASHED</p>
+            <h2>충돌!</h2>
+            <p class="muted" id="dead-line">진행률 0%</p>
+            <div class="btn-row">
+              <button class="cta small" id="btn-retry" type="button">다시 도전 <kbd>SPACE</kbd></button>
+              <button class="ghost" id="btn-dead-menu" type="button">스테이지 선택</button>
+            </div>
+            <p class="tip">박자에 맞춰 점프하면 장애물이 리듬처럼 지나갑니다.</p>
+          </div>
+        </section>
+
+        <!-- CLEAR -->
+        <section class="screen panel-screen hidden" id="screen-clear">
+          <div class="panel success">
+            <p class="eyebrow">STAGE CLEAR</p>
+            <h2>완주!</h2>
+            <p class="clear-time"><span id="clear-time">0.00s</span></p>
+            <p class="muted" id="clear-best">새 최고 기록입니다!</p>
+            <div class="btn-row">
+              <button class="cta small" id="btn-next" type="button">다음 스테이지</button>
+              <button class="ghost" id="btn-clear-retry" type="button">다시 도전</button>
+              <button class="ghost" id="btn-clear-menu" type="button">스테이지 선택</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="debug-panel hidden" id="debug-panel" aria-live="off"></aside>
+
+        <div class="rotate-notice" id="rotate-notice">
+          <div class="rotate-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="54" height="54">
+              <rect x="14" y="6" width="20" height="36" rx="4" fill="none" stroke="#38e8ff" stroke-width="2" />
+              <path d="M8 24a16 16 0 0 0 6 12" fill="none" stroke="#ff2d78" stroke-width="2" stroke-linecap="round" />
+              <path d="M6 30l2 7 7-2" fill="none" stroke="#ff2d78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <p class="rotate-title">가로 화면으로 돌려 주세요</p>
+          <p class="rotate-sub">RHYTHM DASH는 가로 화면에서 플레이합니다.</p>
+        </div>
+
+        <button class="ghost float-restart" id="btn-float-restart" type="button" aria-label="재시작">↻</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+    <noscript>이 게임은 JavaScript가 필요합니다.</noscript>
+  </body>
+</html>
