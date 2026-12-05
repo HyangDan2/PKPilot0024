@@ -165,6 +165,7 @@ GPU Canvas 합성이 되는 일반 기기(iPhone Safari, Android Chrome)에서�
 | `debug-mobile-landscape-844x390.png` | 모바일 가로 디버그 |
 | `rotate-notice-390x844.png` | 세로 화면 회전 안내 |
 | `gameplay-pc.mp4` | 10 s 플레이 영상(1280×720, H.264, 무음) |
+| `pages-subpath-check-1280x720.png` | `/PKPilot0024/` 하위 경로 배포 시뮬레이션 |
 | `qa-report.json` | 브라우저 QA 원본 측정값 |
 
 ## 10. QA-10 — 원격 저장소
@@ -173,6 +174,7 @@ GPU Canvas 합성이 되는 일반 기기(iPhone Safari, Android Chrome)에서�
 - `main` 브랜치 커밋/푸시 결과는 저장소의 `git log`와 GitHub Actions 실행으로 확인합니다.
 - 최종 커밋 `11c7050` (`HD2 <chunxiang2022@gmail.com>`)을 `main`에 푸시 완료 — 2026-12-05, 50개 파일, 원격 기본 브랜치 `main`.
 - 워크플로 파일은 토큰 스코프 제한으로 저장소에 포함하지 못했고, `docs/ci/deploy-workflow.yml.txt`로 보관했습니다. (Actions 워크플로 수: 0, Pages: 미설정 — 저장소 설정에서 등록 필요)
+- **하위 경로 배포 사전 검증**: `dist/`를 `PKPilot0024/` 폴더에 넣고 `http://127.0.0.1:4175/PKPilot0024/`로 서빙 → 페이지 로드, favicon, `replays/replay-level01.json` fetch(21 jumps), 리플레이 플레이(진행률 5.4 %, Drift 2.2 ms), 콘솔 에러 0. `base: './'`가 Pages 프로젝트 페이지에서 동작함을 확인했습니다.
 - 워크플로는 push 시 `npm ci → npm test → npm run build → Pages 배포`를 수행합니다.
 - 등록 방법: GitHub 웹 UI에서 `.github/workflows/deploy.yml` 생성 후 사본 내용을 붙여넣고, Settings → Pages → **GitHub Actions** 지정.
 
