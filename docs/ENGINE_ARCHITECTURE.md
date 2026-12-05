@@ -159,4 +159,4 @@ QA 자동화를 위해 `window.__RHYTHM_DASH__`를 노출합니다(프로덕션 
 
 - 시뮬레이션: 240 스텝/s × (플레이어 1 + 근접 장애물 ~6) — 60 fps에서 프레임당 4스텝, 1 ms 미만.
 - 렌더: 장애물 수십 개 + 파티클 수십 개. 헤드리스 SwiftShader에서 1280×720 60 fps, 844×390(Dpr 2) 50 fps.
-- 번들: JS 50.5 kB(14.9 kB gzip), CSS 10.0 kB(3.1 kB gzip).
+- 번들: JS 50.9 kB(15.7 kB gzip), CSS 10.0 kB(3.1 kB gzip).

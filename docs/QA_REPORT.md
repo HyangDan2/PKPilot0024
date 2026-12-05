@@ -41,8 +41,8 @@
 $ npx tsc --noEmit          # 오류 0
 $ npx vitest run            # 5 files, 37 tests passed
 $ npm run build             # 19 modules transformed
-dist/assets/index-*.js   50.5 kB (gzip 14.95 kB)
-dist/assets/index-*.css  10.0 kB (gzip 3.13 kB)
+dist/assets/index-*.js   50.9 kB (gzip 15.66 kB)
+dist/assets/index-*.css  10.0 kB (gzip 3.12 kB)
 ```
 
 테스트 구성:
@@ -107,7 +107,7 @@ droppedSteps: 0
 
 - 시뮬레이션: 240 스텝/s. 60 fps에서 프레임당 4스텝, 스텝당 근접 장애물 ~6개 검사 → 1 ms 미만.
 - 렌더: 풀스크린 패스 3회(스카이/글로우/비네트) + 장애물·파티클 수십 개. 스캔라인 패스는 제거해 25 %의 필레이트를 회수했습니다.
-- 번들: JS 50.5 kB(gzip 14.95 kB), CSS 10.0 kB(gzip 3.13 kB), 외부 런타임 의존성 0.
+- 번들: JS 50.9 kB(gzip 15.66 kB), CSS 10.0 kB(gzip 3.12 kB), 외부 런타임 의존성 0.
 
 ### 5.3 실제 기기 기대
 
@@ -172,7 +172,7 @@ GPU Canvas 합성이 되는 일반 기기(iPhone Safari, Android Chrome)에서�
 
 - `origin`: `https://github.com/HyangDan2/PKPilot0024.git` (`PUBLIC`, 초기 빈 저장소)
 - `main` 브랜치 커밋/푸시 결과는 저장소의 `git log`와 GitHub Actions 실행으로 확인합니다.
-- 최종 커밋 `11c7050` (`HD2 <chunxiang2022@gmail.com>`)을 `main`에 푸시 완료 — 2026-12-05, 50개 파일, 원격 기본 브랜치 `main`.
+- 기능 커밋 `11c7050` (`HD2 <chunxiang2022@gmail.com>`)과 문서 보정 커밋을 `main`에 푸시 완료 — 2026-12-05, 50개 파일, 원격 기본 브랜치 `main`.
 - 워크플로 파일은 토큰 스코프 제한으로 저장소에 포함하지 못했고, `docs/ci/deploy-workflow.yml.txt`로 보관했습니다. (Actions 워크플로 수: 0, Pages: 미설정 — 저장소 설정에서 등록 필요)
 - **하위 경로 배포 사전 검증**: `dist/`를 `PKPilot0024/` 폴더에 넣고 `http://127.0.0.1:4175/PKPilot0024/`로 서빙 → 페이지 로드, favicon, `replays/replay-level01.json` fetch(21 jumps), 리플레이 플레이(진행률 5.4 %, Drift 2.2 ms), 콘솔 에러 0. `base: './'`가 Pages 프로젝트 페이지에서 동작함을 확인했습니다.
 - 워크플로는 push 시 `npm ci → npm test → npm run build → Pages 배포`를 수행합니다.
